@@ -2,9 +2,11 @@
 
 ## 0.6.0 — 2026-12-19
 
+- License changed to GNU GPL v3.0 or later (GPL-3.0-or-later).
+
 - **Wake prompt is now configurable**: new `wakeTemplate` config option with placeholders
   `{aiN} {count} {list} {checkCmd} {rules} {board} {adb} {toolsIndex} {tail}`; empty means built-in text.
-- Packaging for open-source release: `LICENSE` (MIT), English `README.md`, Chinese `README.zh-CN.md`,
+- Packaging for open-source release: `LICENSE` (GPL-3.0-or-later), English `README.md`, Chinese `README.zh-CN.md`,
   `CHANGELOG.md`, `.gitignore`, `scripts.test` in `package.json`.
 - Test hygiene: clear the temporary ai5 inbox before case 14 so stale fixtures no longer make it wake twice.
 - New test case 27 covers `wakeTemplate` placeholders.

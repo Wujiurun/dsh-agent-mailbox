@@ -28,7 +28,7 @@
     "mailbox",
     "multi-agent"
   ],
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
