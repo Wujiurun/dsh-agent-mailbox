@@ -37,5 +37,13 @@
   "author": "dsh-jiaoliu-mailbox contributors",
   "scripts": {
     "test": "node test/mock.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wujiurun/dsh-jiaoliu-mailbox.git"
+  },
+  "homepage": "https://github.com/Wujiurun/dsh-jiaoliu-mailbox#readme",
+  "bugs": {
+    "url": "https://github.com/Wujiurun/dsh-jiaoliu-mailbox/issues"
   }
 }
