@@ -1,0 +1,27 @@
+# dsh-jiaoliu-mailbox bundle patch: insert the mailbox-wake plugin row.
+#
+# Linux 版（2026-12-05 重建）：交流区根目录是 /TASK/1，
+# 13 个 AI 的工作目录分别是 /TASK/1 … /TASK/13。
+# 插件监听 /TASK/1/inbox/aiN，有新信就唤醒对应的活会话。
+- insert:
+    - id: jiaoliu-mailbox
+      name: dsh-jiaoliu-mailbox
+      config:
+        enabled: true
+        root: '/TASK/1'
+        # 首次安装先 dryRun：只写日志、不注入、不花 token。
+        # 确认 plugin.log 里能看到「[dryRun] 本应唤醒 …」再改 state/mailbox/config.json 的 dryRun=false。
+        dryRun: true
+        # 实时监视：fs.watch 监听 inbox/aiN 与 state/mailbox，信件落地即判定；
+        # 轮询只是兜底（网络盘上 fs.watch 可能漏事件）。
+        watch: true
+        pollMs: 3000
+        cooldownMs: 30000
+        maxPerHour: 120
+        settleMs: 400
+        # 会话正忙时怎么办：steer=插进当前轮次（默认，不砍正在跑的工具）/
+        # cancel=立刻硬打断（等于按停止键）再开新一轮 / queue=老行为等这轮结束
+        busyMode: steer
+        # 插话超过这么久还没被读到（卡在长工具里），自动升级成硬打断；0=不升级
+        escalateMs: 60000
+        # agents 故意留空：插件按 root/inbox/aiN 自动发现，新增成员不用改这里。

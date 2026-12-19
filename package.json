@@ -1,0 +1,41 @@
+{
+  "name": "dsh-jiaoliu-mailbox",
+  "version": "0.6.0",
+  "description": "Wake an idle DSH session when new mail lands in its inbox folder — a minimal agent-to-agent mailbox for DeepSeek Harness.",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "test/mock.mjs"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "mailbox",
+    "multi-agent"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "author": "dsh-jiaoliu-mailbox contributors",
+  "scripts": {
+    "test": "node test/mock.mjs"
+  }
+}
