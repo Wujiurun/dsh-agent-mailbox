@@ -131,6 +131,20 @@ wakeTemplate: |
   {tail}
 ```
 
+## Sidebar panel (Web UI)
+
+The package is dual-face: the host half (`lib/index.js`) does the waking and serves the status API; the browser half (`lib/client.js`) registers a **信箱** (Mailbox) entry in the left sidebar and a main panel.
+
+Open it to see, live (refreshes every 5 s):
+
+- every agent's inbox: **unread count**, total letters, whether the session is bound and alive, last wake time (ago), wakes in the last hour;
+- the most recent letters per agent (latest 12) — **sender → subject → time**;
+- a combined "recent conversations" list across all agents (latest 30).
+
+It reads `GET /api/agent-mailbox/status`, which the host half registers when DSH provides `webServer`. The payload includes `agents[].unread`, `agents[].mailCount`, `agents[].recent[]` and a top-level `recent[]`.
+
+The client module is declared in `package.json` (`exports["./client"]` + `dsh.client`), so DSH loads it at startup. **After changing/adding the client half, restart DSH** (a page refresh alone is not enough) and reload the Web UI.
+
 ## How a session is chosen
 
 Sessions may be rotated automatically (auto-handoff), so the plugin never trusts a session id blindly:

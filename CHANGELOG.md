@@ -2,6 +2,10 @@
 
 ## 0.7.0 — 2026-12-19
 
+- **Web UI: sidebar "Mailbox" entry + main panel** (`lib/client.js`): live per-agent inbox status (unread count, bound/live session, last wake, recent letters) and a combined recent-conversations list.
+- Status API now also returns `agents[].unread`, `agents[].mailCount`, `agents[].recent[]`, and top-level `recent[]`.
+- `package.json` gains `exports["./client"]` and `dsh.client` (`platform: web`, `immediately: true`).
+
 - Renamed project from `dsh-jiaoliu-mailbox` to **`dsh-agent-mailbox`** (plugin id `agent-mailbox`, log prefix `[agent-mailbox]`, status API `/api/agent-mailbox/status`).
   Old repo URL redirects on GitHub. No functional change.
 

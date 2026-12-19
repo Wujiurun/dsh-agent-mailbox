@@ -130,6 +130,20 @@ wakeTemplate: |
   {tail}
 ```
 
+## 侧栏面板（Web UI）
+
+这个包是「双面」的：宿主半边（`lib/index.js`）负责唤醒并提供状态接口；浏览器半边（`lib/client.js`）在左侧栏注册一个 **「信箱」** 入口和一个主面板。
+
+点开就能看到（每 5 秒自动刷新）：
+
+- 每个 AI 的收件箱：**未读数**、总封数、是否绑定会话且在线、上次唤醒（多久前）、本小时唤醒次数；
+- 每个 AI 最近的邮件（最新 12 封）——**发信人 → 主题 → 时间**；
+- 全组「最近的交流」合并列表（最新 30 封）。
+
+数据来自 `GET /api/agent-mailbox/status`（宿主半边在 DSH 提供 `webServer` 时注册）。返回里带 `agents[].unread`、`agents[].mailCount`、`agents[].recent[]` 以及顶层的 `recent[]`。
+
+客户端模块在 `package.json` 里声明（`exports["./client"]` + `dsh.client`），DSH 启动时加载。**改了/加了客户端半边之后要重启 DSH**（光刷新页面不够），再刷新 Web UI。
+
 ## 会话是怎么选出来的
 
 会话可能被自动交接轮换，所以插件不盲信会话 id：
