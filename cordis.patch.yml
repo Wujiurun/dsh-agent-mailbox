@@ -1,11 +1,11 @@
-# dsh-jiaoliu-mailbox bundle patch: insert the mailbox-wake plugin row.
+# dsh-agent-mailbox bundle patch: insert the mailbox-wake plugin row.
 #
 # Linux 版（2026-12-05 重建）：交流区根目录是 /TASK/1，
 # 13 个 AI 的工作目录分别是 /TASK/1 … /TASK/13。
 # 插件监听 /TASK/1/inbox/aiN，有新信就唤醒对应的活会话。
 - insert:
-    - id: jiaoliu-mailbox
-      name: dsh-jiaoliu-mailbox
+    - id: agent-mailbox
+      name: dsh-agent-mailbox
       config:
         enabled: true
         root: '/TASK/1'

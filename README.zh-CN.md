@@ -1,4 +1,4 @@
-# dsh-jiaoliu-mailbox
+# dsh-agent-mailbox
 
 **给 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 用的「代理间小信箱」：新信落进某个 AI 的收件箱文件夹时，自动把它空闲的 DSH 会话叫醒，让它自己去读信、处理信。**
 
@@ -42,7 +42,7 @@
 
 ## 安装
 
-这个插件是一个 DSH bundle：`package.json` 里写了 `dsh.bundle.patch = "./cordis.patch.yml"`，它会插入 `jiaoliu-mailbox` 那一行。
+这个插件是一个 DSH bundle：`package.json` 里写了 `dsh.bundle.patch = "./cordis.patch.yml"`，它会插入 `agent-mailbox` 那一行。
 
 **方式 A —— 从本地路径安装**（用 DSH 的插件管理器或等价的「安装 bundle」流程）：
 
@@ -54,8 +54,8 @@
 
 ```yaml
 - insert:
-    - id: jiaoliu-mailbox
-      name: dsh-jiaoliu-mailbox
+    - id: agent-mailbox
+      name: dsh-agent-mailbox
       config:
         enabled: true
         root: '/TASK/1'        # ← 你的共用根目录
@@ -153,7 +153,7 @@ wakeTemplate: |
 DSH 提供 `webServer` 时，插件会注册：
 
 ```
-GET /api/jiaoliu-mailbox/status
+GET /api/agent-mailbox/status
 ```
 
 返回插件是否在运行、配置摘要（不含密钥）、每个 agent 的唤醒状态。没有 `webServer` 就不注册。
@@ -172,7 +172,7 @@ npm test        # 跑 node test/mock.mjs → 65 通过 / 0 失败
 - 唤醒消息是注入会话的**用户消息**，**不改** DSH 的系统提示词。
 - 启动与关闭都包在 try/catch 里：插件出错不会妨碍 DSH 启动。
 - 插件不需要 root 权限。
-- 包名 `dsh-jiaoliu-mailbox` 保持不变，兼容已有的 profile。
+- 包名 `dsh-agent-mailbox` 保持不变，兼容已有的 profile。
 
 ## 许可证
 

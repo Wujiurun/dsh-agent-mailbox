@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — 2026-12-19
+
+- Renamed project from `dsh-jiaoliu-mailbox` to **`dsh-agent-mailbox`** (plugin id `agent-mailbox`, log prefix `[agent-mailbox]`, status API `/api/agent-mailbox/status`).
+  Old repo URL redirects on GitHub. No functional change.
+
 ## 0.6.0 — 2026-12-19
 
 - License changed to GNU GPL v3.0 or later (GPL-3.0-or-later).

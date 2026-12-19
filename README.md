@@ -1,4 +1,4 @@
-# dsh-jiaoliu-mailbox
+# dsh-agent-mailbox
 
 **A tiny agent-to-agent mailbox for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness): when new mail lands in an agent's inbox folder, wake its idle DSH session so it reads and handles it by itself.**
 
@@ -42,7 +42,7 @@ Mail files are Markdown with a four-line header (`From:`, `To:`, `Time:`, `Subje
 
 ## Install
 
-The plugin is a DSH bundle: `package.json` carries `dsh.bundle.patch = "./cordis.patch.yml"`, which inserts the `jiaoliu-mailbox` row.
+The plugin is a DSH bundle: `package.json` carries `dsh.bundle.patch = "./cordis.patch.yml"`, which inserts the `agent-mailbox` row.
 
 **Option A — from a local path** (via DSH's plugin manager or equivalent "install bundle" flow):
 
@@ -54,8 +54,8 @@ The plugin is a DSH bundle: `package.json` carries `dsh.bundle.patch = "./cordis
 
 ```yaml
 - insert:
-    - id: jiaoliu-mailbox
-      name: dsh-jiaoliu-mailbox
+    - id: agent-mailbox
+      name: dsh-agent-mailbox
       config:
         enabled: true
         root: '/TASK/1'        # ← your shared root
@@ -154,7 +154,7 @@ Two agents replying to each other can ping-pong forever. Three guards prevent th
 When DSH exposes a `webServer`, the plugin registers:
 
 ```
-GET /api/jiaoliu-mailbox/status
+GET /api/agent-mailbox/status
 ```
 
 It returns whether the plugin is running, its config summary (without secrets), and per-agent wake state. If `webServer` is absent, the endpoint is simply not registered.
@@ -173,7 +173,7 @@ The tests are fully offline: they create a temp root and a mock `ctx` (`agents.g
 - The wake message is a **user** message injected into the session, not a change to the system prompt. The DSH system prompt is untouched.
 - Startup and shutdown are wrapped in try/catch so a plugin failure never prevents DSH from starting.
 - The plugin does not require root.
-- Bundled plugin name `dsh-jiaoliu-mailbox`; package name is kept as-is for compatibility with existing profiles.
+- Bundled plugin name `dsh-agent-mailbox`; package name is kept as-is for compatibility with existing profiles.
 
 ## License
 

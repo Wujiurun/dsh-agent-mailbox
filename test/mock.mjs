@@ -188,7 +188,7 @@ console.log("\n=== 4) 绑定且会话活着：唤醒一次 ===");
   const calls = ctx._agents.get("session-A").__calls;
   ok(calls.length === 1, `唤醒次数=1（实际 ${calls.length}）`);
   if (calls[0]) ok(/tools[\\/]check\.(mjs|cmd)/.test(calls[0].content[0].text), "提示里带 tools/check.mjs（或旧版 check.cmd）");
-  if (calls[0]) ok(calls[0].source.kind === "plugin:jiaoliu-mailbox", "source 是 producer-owned");
+  if (calls[0]) ok(calls[0].source.kind === "plugin:agent-mailbox", "source 是 producer-owned");
   ctx._stop();
 }
 
